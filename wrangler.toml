@@ -15,4 +15,4 @@ APP_ORIGIN = "https://YOUR-WORKER.workers.dev"
 [[d1_databases]]
 binding = "DB"
 database_name = "senate-db"
-database_id = "PUT_D1_DATABASE_ID_HERE"
+database_id = "be20cfe7-983e-4134-8efa-859140c8d95f"
