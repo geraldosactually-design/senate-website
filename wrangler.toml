@@ -1,0 +1,18 @@
+name = "senate-website"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+DISCORD_CLIENT_ID = "PUT_DISCORD_APPLICATION_CLIENT_ID_HERE"
+DISCORD_GUILD_ID = "PUT_DISCORD_SERVER_ID_HERE"
+OWNER_DISCORD_ID = "PUT_OWNER_DISCORD_USER_ID_HERE"
+APP_ORIGIN = "https://YOUR-WORKER.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "senate-db"
+database_id = "PUT_D1_DATABASE_ID_HERE"

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1424">
+<title>Senate — Official Portal</title>
+<style>
+:root{--navy:#0a1424;--navy2:#101f34;--gold:#d9b45b;--white:#f5f4ef;--muted:#aab5c4;--line:#26364b;--panel:rgba(17,31,51,.88)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#243b59 0,#0a1424 55%);color:var(--white);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:rgba(8,18,32,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:14px}.seal{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:800;letter-spacing:-1px}.brand{font-family:Georgia,serif;font-size:19px;letter-spacing:2px}.sub{font-size:10px;letter-spacing:2px;color:var(--muted)}
+nav{max-width:1160px;margin:auto;padding:0 16px;display:flex;gap:5px;overflow-x:auto}nav button{white-space:nowrap;background:none;border:0;color:#c6cfda;padding:13px 15px;border-bottom:2px solid transparent;font:inherit;cursor:pointer}nav button.active{color:var(--gold);border-color:var(--gold)}
+main{max-width:1100px;margin:36px auto;padding:0 20px}.hero{padding:64px 24px;text-align:center;border:1px solid #35455b;border-radius:18px;background:linear-gradient(135deg,rgba(13,28,47,.94),rgba(23,39,59,.78));box-shadow:0 20px 70px #0004}.eyebrow{letter-spacing:4px;color:var(--gold);font-size:11px;text-transform:uppercase}.hero h1{font:clamp(34px,6vw,58px)/1.1 Georgia,serif;margin:14px 0}.hero p{color:var(--muted);max-width:650px;margin:0 auto 24px}.goldline{height:1px;width:90px;background:var(--gold);margin:20px auto}
+h2{font:30px Georgia,serif;margin:0 0 8px}.muted{color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{margin:0 0 7px;font-size:17px}.pill{display:inline-block;border:1px solid #806a3c;color:var(--gold);border-radius:99px;padding:3px 10px;font-size:11px}.btn{background:var(--gold);color:#172235;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#1c304a;color:var(--white);border:1px solid #3a4d65}.btn.danger{background:#6f2b35;color:white}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;align-items:center;gap:12px}.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#26364b;border:2px solid #9b814b}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#dce2e9;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;background:#091525;color:white;border:1px solid #3b4b60;border-radius:8px;font:inherit}.field textarea{min-height:90px}.field small{color:var(--muted)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:9px;background:#152a40;border:1px solid #354b63;margin:12px 0}.notice.error{background:#3b2028;border-color:#75404a}.notice.success{background:#173629;border-color:#2c6849}.staff-card{display:flex;gap:14px;align-items:center}.staff-card .info{flex:1;min-width:0}.staff-card .info p{margin:2px 0;color:var(--muted);font-size:13px}.tabs-note{font-size:12px;color:var(--muted)}footer{text-align:center;color:#8290a2;padding:35px 20px;font-size:12px;border-top:1px solid var(--line);margin-top:55px}
+@media(max-width:600px){.top{padding:12px 15px}.brand{font-size:16px}main{margin:22px auto;padding:0 14px}.hero{padding:45px 18px}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="seal">S</div><div><div class="brand">THE SENATE</div><div class="sub">OFFICIAL LEGISLATIVE PORTAL</div></div><div style="margin-left:auto"><button class="btn secondary" id="loginBtn">Owner Login</button><button class="btn secondary hidden" id="logoutBtn">Log out</button></div></div>
+  <nav id="nav">
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="senate">View The Senate</button>
+    <button data-tab="staff">Staff Members</button>
+    <button data-tab="about">About Us</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page">
+  <div class="hero"><div class="eyebrow">Legislature • Leadership • Service</div><h1>Welcome to the Senate</h1><div class="goldline"></div><p>The official portal for Senate information, legislative activity, members and staff.</p><button class="btn" onclick="showTab('senate')">Explore the Senate</button></div>
+  <div class="grid" style="margin-top:18px"><div class="card"><span class="pill">LEGISLATION</span><h3 style="margin-top:12px">Bills & Resolutions</h3><p class="muted">Follow legislative proposals, descriptions and current statuses.</p></div><div class="card"><span class="pill">LEADERSHIP</span><h3 style="margin-top:12px">Senate Directory</h3><p class="muted">Explore the members and staff serving the institution.</p></div><div class="card"><span class="pill">INFORMATION</span><h3 style="margin-top:12px">Official Updates</h3><p class="muted">A central place for Senate information and announcements.</p></div></div>
+</section>
+<section id="senate" class="page hidden">
+  <div class="sectionhead"><div><h2>View The Senate</h2><div class="muted">Members, legislation and institutional records.</div></div></div>
+  <div class="grid"><div class="card"><h3>Senate Members</h3><p class="muted">Member directory and positions will appear here as records are added.</p><div id="memberList" class="muted">No Senate member records have been added yet.</div></div>
+  <div class="card"><h3>Legislation & Bills</h3><p class="muted">Current bills and their legislative status.</p><div id="billList" class="muted">Loading bills…</div></div></div>
+  <div class="card hidden" id="billAdmin" style="margin-top:16px"><h3>Owner — Add Bill</h3><div class="field"><label>Bill name</label><input id="billName" placeholder="e.g. N.B.048"></div><div class="field"><label>Description</label><textarea id="billDescription" placeholder="Describe the legislation…"></textarea></div><div class="field"><label>Status</label><select id="billStatus"><option>Introduced</option><option>Under Review</option><option>Passed</option><option>Rejected</option><option>Archived</option></select></div><button class="btn" id="addBillBtn">Publish Bill</button></div>
+</section>
+<section id="staff" class="page hidden">
+  <div class="sectionhead"><div><h2>Staff Members</h2><div class="muted">Official staff directory and assigned positions.</div></div><button class="btn hidden" id="manageStaffBtn">Manage Staff</button></div>
+  <div id="staffList" class="grid"><div class="muted">Loading staff directory…</div></div>
+  <div id="staffAdmin" class="card hidden" style="margin-top:22px">
+    <div class="sectionhead"><div><h3>Owner — Staff Management</h3><div class="tabs-note">Discord account details and server roles are retrieved from your configured Discord server.</div></div><button class="btn secondary" id="closeStaffAdmin">Close</button></div>
+    <div class="field"><label>Discord User Profile Link or User ID</label><input id="discordLink" placeholder="https://discord.com/users/123456789012345678"><small>The person must already be a member of the connected Discord server.</small></div>
+    <button class="btn secondary" id="previewBtn">Retrieve Discord Profile</button>
+    <div id="preview" class="notice hidden"></div>
+    <div class="field"><label>Senate Rank / Title (website display)</label><input id="senateTitle" placeholder="e.g. Director of Communications"></div>
+    <div class="field"><label>Discord Server Role (will be assigned)</label><select id="roleSelect"><option value="">Load roles after Owner login</option></select></div>
+    <div class="field"><label><input type="checkbox" id="visible" checked style="width:auto"> Show this profile publicly</label></div>
+    <button class="btn" id="saveStaffBtn" disabled>Save Staff Member & Sync Discord Role</button>
+    <div id="staffMessage"></div>
+    <p class="tabs-note">Removing a staff record also removes the synchronized role from Discord. Make sure the bot role is higher than the role being assigned.</p>
+  </div>
+</section>
+<section id="about" class="page hidden">
+  <div class="hero" style="text-align:left"><div class="eyebrow">About the Institution</div><h1 style="font-size:42px">About Us</h1><div class="goldline" style="margin-left:0"></div><p style="margin-left:0">The Senate is committed to representation, deliberation and responsible legislative governance. This portal provides access to institutional information, members, staff and legislative records.</p></div>
+</section>
+<div id="globalMessage"></div>
+</main>
+<footer>THE SENATE • OFFICIAL PORTAL<br><span class="tabs-note">A community legislative information platform</span></footer>
+<script>
+const API = "";
+let isOwner = false;
+let selectedMember = null;
+const $ = id => document.getElementById(id);
+function showTab(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  $(name).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  localStorage.setItem("senate-active-tab",name);
+  if(name==="staff") loadStaff();
+  if(name==="senate") loadBills();
+}
+window.showTab = showTab;
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+async function api(path, options={}){
+  const res = await fetch(API+path,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(options.headers||{})},...options});
+  const data = await res.json().catch(()=>({error:"Unexpected server response"}));
+  if(!res.ok) throw new Error(data.error||"Request failed");
+  return data;
+}
+function message(target,text,type="notice"){ $(target).innerHTML=`<div class="notice ${type}">${escapeHtml(text)}</div>`; }
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadMe(){
+  try{
+    const data=await api("/api/me");isOwner=data.isOwner;
+    $("loginBtn").classList.toggle("hidden",isOwner);$("logoutBtn").classList.toggle("hidden",!isOwner);
+    $("manageStaffBtn").classList.toggle("hidden",!isOwner);$("billAdmin").classList.toggle("hidden",!isOwner);
+    if(isOwner) await loadRoles();
+  }catch(e){console.error(e)}
+}
+async function loadStaff(){
+  try{
+    const data=await api("/api/staff");
+    $("staffList").innerHTML=data.staff.length?data.staff.map(s=>`<article class="card staff-card"><img class="avatar" src="${escapeHtml(s.avatar_url)}" alt=""><div class="info"><h3>${escapeHtml(s.global_name||s.username)}</h3><p>@${escapeHtml(s.username)}</p><p>${escapeHtml(s.senate_title)}</p><span class="pill">${escapeHtml(s.discord_role_name)}</span></div>${isOwner?`<button class="btn danger" data-remove="${escapeHtml(s.discord_user_id)}">Remove</button>`:""}</article>`).join(""):`<div class="card muted">No staff profiles have been published yet.</div>`;
+    document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>removeStaff(b.dataset.remove)));
+  }catch(e){$("staffList").textContent=e.message}
+}
+async function loadRoles(){
+  try{
+    const data=await api("/api/owner/roles");
+    $("roleSelect").innerHTML='<option value="">Choose a Discord role</option>'+data.roles.map(r=>`<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`).join("");
+  }catch(e){console.warn(e)}
+}
+async function removeStaff(id){
+  if(!confirm("Remove this staff profile and remove its synchronized Discord role?"))return;
+  try{const res=await api("/api/owner/staff/"+encodeURIComponent(id),{method:"DELETE"});message("staffMessage",res.message,"success");loadStaff()}
+  catch(e){message("staffMessage",e.message,"error")}
+}
+$("loginBtn").onclick=()=>location.href="/api/auth/login";
+$("logoutBtn").onclick=async()=>{await api("/api/auth/logout",{method:"POST"});location.reload()};
+$("manageStaffBtn").onclick=()=>{$("staffAdmin").classList.remove("hidden");loadRoles()};
+$("closeStaffAdmin").onclick=()=>$("staffAdmin").classList.add("hidden");
+$("previewBtn").onclick=async()=>{
+  $("preview").classList.remove("hidden");$("preview").textContent="Contacting Discord…";$("saveStaffBtn").disabled=true;
+  try{
+    selectedMember=await api("/api/owner/preview-member",{method:"POST",body:JSON.stringify({discordLink:$("discordLink").value})});
+    $("preview").innerHTML=`<div class="row"><img class="avatar" src="${escapeHtml(selectedMember.avatarUrl)}"><div><strong>${escapeHtml(selectedMember.globalName)}</strong><br><span class="muted">@${escapeHtml(selectedMember.username)}</span><br><span class="pill">Discord server member verified</span></div></div>`;
+    $("saveStaffBtn").disabled=false;
+  }catch(e){selectedMember=null;$("preview").textContent=e.message}
+};
+$("saveStaffBtn").onclick=async()=>{
+  try{
+    const res=await api("/api/owner/staff",{method:"POST",body:JSON.stringify({discordLink:$("discordLink").value,senateTitle:$("senateTitle").value,roleId:$("roleSelect").value,visible:$("visible").checked})});
+    message("staffMessage",res.message,"success");selectedMember=null;$("saveStaffBtn").disabled=true;loadStaff();
+  }catch(e){message("staffMessage",e.message,"error")}
+};
+async function loadBills(){
+  try{
+    const data=await api("/api/bills");
+    $("billList").innerHTML=data.bills.length?data.bills.map(b=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(b.name)}</strong><p class="muted">${escapeHtml(b.description)}</p><span class="pill">${escapeHtml(b.status)}</span></div>`).join(""):"No bills have been published yet.";
+  }catch(e){$("billList").textContent=e.message}
+}
+$("addBillBtn").onclick=async()=>{
+  try{await api("/api/owner/bills",{method:"POST",body:JSON.stringify({name:$("billName").value,description:$("billDescription").value,status:$("billStatus").value})});$("billName").value="";$("billDescription").value="";loadBills();message("globalMessage","Bill published.","success")}
+  catch(e){message("globalMessage",e.message,"error")}
+};
+(async()=>{
+  await loadMe();
+  const saved=localStorage.getItem("senate-active-tab");
+  showTab(["home","senate","staff","about"].includes(saved)?saved:"home");
+})();
+</script>
+</body></html>
