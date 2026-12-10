@@ -7,10 +7,10 @@ directory = "./public"
 binding = "ASSETS"
 
 [vars]
-DISCORD_CLIENT_ID = "PUT_DISCORD_APPLICATION_CLIENT_ID_HERE"
-DISCORD_GUILD_ID = "PUT_DISCORD_SERVER_ID_HERE"
-OWNER_DISCORD_ID = "PUT_OWNER_DISCORD_USER_ID_HERE"
-APP_ORIGIN = "https://YOUR-WORKER.workers.dev"
+DISCORD_CLIENT_ID = "YOUR_CLIENT_ID"
+DISCORD_GUILD_ID = "YOUR_SERVER_ID"
+OWNER_DISCORD_ID = "YOUR_USER_ID"
+APP_ORIGIN = "https://senate-website.geraldosactually.workers.dev"
 
 [[d1_databases]]
 binding = "DB"
